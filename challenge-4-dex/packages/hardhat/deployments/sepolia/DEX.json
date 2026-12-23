@@ -1,0 +1,574 @@
+{
+  "address": "0x53ac917367c9ebb8fe9343abbc5ae1e6b9ed8f5d",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "tokenAddr",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "DexAlreadyInitialized",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "EthTransferFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "available",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "required",
+          "type": "uint256"
+        }
+      ],
+      "name": "InsufficientLiquidity",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "available",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "required",
+          "type": "uint256"
+        }
+      ],
+      "name": "InsufficientTokenAllowance",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "available",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "required",
+          "type": "uint256"
+        }
+      ],
+      "name": "InsufficientTokenBalance",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidEthAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTokenAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TokenTransferFailed",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "swapper",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tokenOutput",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethInput",
+          "type": "uint256"
+        }
+      ],
+      "name": "EthToTokenSwap",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "liquidityProvider",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "liquidityMinted",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethInput",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tokensInput",
+          "type": "uint256"
+        }
+      ],
+      "name": "LiquidityProvided",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "liquidityRemover",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "liquidityWithdrawn",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tokensOutput",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethOutput",
+          "type": "uint256"
+        }
+      ],
+      "name": "LiquidityRemoved",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "swapper",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tokensInput",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethOutput",
+          "type": "uint256"
+        }
+      ],
+      "name": "TokenToEthSwap",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "deposit",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "tokensDeposited",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "ethToToken",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "tokenOutput",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "lp",
+          "type": "address"
+        }
+      ],
+      "name": "getLiquidity",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "lpLiquidity",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tokens",
+          "type": "uint256"
+        }
+      ],
+      "name": "init",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "initialLiquidity",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "liquidity",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "xInput",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "xReserves",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "yReserves",
+          "type": "uint256"
+        }
+      ],
+      "name": "price",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "yOutput",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "token",
+      "outputs": [
+        {
+          "internalType": "contract IERC20",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tokenInput",
+          "type": "uint256"
+        }
+      ],
+      "name": "tokenToEth",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "ethOutput",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalLiquidity",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "withdraw",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "ethAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenAmount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "contractName": "DEX",
+  "sourceName": "contracts/DEX.sol",
+  "bytecode": "0x60a060405234801561000f575f80fd5b50604051610f78380380610f7883398101604081905261002e9161003f565b6001600160a01b031660805261006c565b5f6020828403121561004f575f80fd5b81516001600160a01b0381168114610065575f80fd5b9392505050565b608051610ea76100d15f395f81816101bf015281816102bf0152818161038d0152818161051b015281816105be01528181610752015281816107e70152818161091e015281816109f801528181610b0801528181610bfa0152610cb50152610ea75ff3fe60806040526004361061008f575f3560e01c8063a747b93b11610057578063a747b93b14610134578063b7b0422d14610168578063b8c876b11461017b578063d0e30db0146101a6578063fc0c546a146101ae575f80fd5b806315770f92146100935780632071a9f4146100ba5780632e1a7d4d146100d957806370b2a30f1461010d578063789770f41461012c575b5f80fd5b34801561009e575f80fd5b506100a75f5481565b6040519081526020015b60405180910390f35b3480156100c5575f80fd5b506100a76100d4366004610d58565b6101f9565b3480156100e4575f80fd5b506100f86100f3366004610d81565b610245565b604080519283526020830191909152016100b1565b348015610118575f80fd5b506100a7610127366004610d81565b6104da565b6100a7610704565b34801561013f575f80fd5b506100a761014e366004610d98565b6001600160a01b03165f9081526001602052604090205490565b6100a7610176366004610d81565b6108ba565b348015610186575f80fd5b506100a7610195366004610d98565b60016020525f908152604090205481565b6100a76109aa565b3480156101b9575f80fd5b506101e17f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100b1565b5f80610207856103e5610dd9565b90505f6102148483610dd9565b90505f82610224876103e8610dd9565b61022e9190610df6565b905061023a8183610e09565b979650505050505050565b335f908152600160205260408120548190838110156102865760405163a17e11d560e01b815260048101829052602481018590526044015b60405180910390fd5b5f546102924786610dd9565b61029c9190610e09565b5f546040516370a0823160e01b8152306004820152919450906001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906370a0823190602401602060405180830381865afa158015610304573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906103289190610e28565b6103329086610dd9565b61033c9190610e09565b91506103488482610e3f565b335f908152600160205260408120919091558054859190819061036c908490610e3f565b909155505060405163a9059cbb60e01b8152336004820152602481018390527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063a9059cbb906044016020604051808303815f875af11580156103db573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906103ff9190610e52565b61041c5760405163022e258160e11b815260040160405180910390fd5b6040515f90339085908381818185875af1925050503d805f811461045b576040519150601f19603f3d011682016040523d82523d5f602084013e610460565b606091505b505090508061048b57604051636f54afdd60e11b81523360048201526024810185905260440161027d565b6040805133815260208101879052908101849052606081018590527f1dc8bb69df2b8e91fbdcbfcf93d951b3f0000f085a95fe3f7946d6161439245d9060800160405180910390a15050915091565b5f815f036104fb57604051632160733960e01b815260040160405180910390fd5b61050482610be3565b6040516370a0823160e01b81523060048201525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906370a0823190602401602060405180830381865afa158015610568573d5f803e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061058c9190610e28565b90506105998382476101f9565b6040516323b872dd60e01b8152336004820152306024820152604481018590529092507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906323b872dd906064016020604051808303815f875af115801561060c573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906106309190610e52565b61064d5760405163022e258160e11b815260040160405180910390fd5b6040515f90339084908381818185875af1925050503d805f811461068c576040519150601f19603f3d011682016040523d82523d5f602084013e610691565b606091505b50509050806106bc57604051636f54afdd60e11b81523360048201526024810184905260440161027d565b60408051338152602081018690529081018490527f472303b1e7ca7d00fb77f255c0a8c577f9ca4264c0306aaed3ff18e831523a6d9060600160405180910390a15050919050565b5f345f0361072557604051630772327b60e01b815260040160405180910390fd5b5f6107303447610e3f565b6040516370a0823160e01b81523060048201529091505f906001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906370a0823190602401602060405180830381865afa158015610797573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906107bb9190610e28565b90506107c83483836101f9565b60405163a9059cbb60e01b8152336004820152602481018290529093507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063a9059cbb906044016020604051808303815f875af1158015610835573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906108599190610e52565b6108765760405163022e258160e11b815260040160405180910390fd5b6040805133815260208101859052348183015290517f6d4870e9281c01ea54a4420c8684ac713b77f0c590b40c4b1fbf4c6ba892ccea9181900360600190a1505090565b5f8054156108db57604051635d07b14360e01b815260040160405180910390fd5b50475f81815533808252600160205260409182902083905590516323b872dd60e01b81526004810191909152306024820152604481018390526001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906323b872dd906064016020604051808303815f875af1158015610964573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906109889190610e52565b6109a55760405163022e258160e11b815260040160405180910390fd5b919050565b5f345f036109cb57604051630772327b60e01b815260040160405180910390fd5b5f6109d63447610e3f565b6040516370a0823160e01b81523060048201529091505f906001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906370a0823190602401602060405180830381865afa158015610a3d573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610a619190610e28565b905081610a6e8234610dd9565b610a789190610e09565b610a83906001610df6565b9250610a8e83610be3565b5f825f5434610a9d9190610dd9565b610aa79190610e09565b335f90815260016020526040812080549293508392909190610aca908490610df6565b92505081905550805f80828254610ae19190610df6565b90915550506040516323b872dd60e01b8152336004820152306024820152604481018590527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906323b872dd906064016020604051808303815f875af1158015610b56573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610b7a9190610e52565b610b975760405163022e258160e11b815260040160405180910390fd5b604080513381526020810183905234818301526060810186905290517f3bca7014f4c0ccc8016338c79f4c00e82068dbadaf4f01ca5449040fdd39f5009181900360800190a150505090565b6040516370a0823160e01b81523360048201525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906370a0823190602401602060405180830381865afa158015610c47573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610c6b9190610e28565b905081811015610c985760405163142e249f60e31b8152600481018290526024810183905260440161027d565b604051636eb1769f60e11b81523360048201523060248201525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063dd62ed3e90604401602060405180830381865afa158015610d02573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610d269190610e28565b905082811015610d535760405163dc98d7bb60e01b8152600481018290526024810184905260440161027d565b505050565b5f805f60608486031215610d6a575f80fd5b505081359360208301359350604090920135919050565b5f60208284031215610d91575f80fd5b5035919050565b5f60208284031215610da8575f80fd5b81356001600160a01b0381168114610dbe575f80fd5b9392505050565b634e487b7160e01b5f52601160045260245ffd5b8082028115828204841417610df057610df0610dc5565b92915050565b80820180821115610df057610df0610dc5565b5f82610e2357634e487b7160e01b5f52601260045260245ffd5b500490565b5f60208284031215610e38575f80fd5b5051919050565b81810381811115610df057610df0610dc5565b5f60208284031215610e62575f80fd5b81518015158114610dbe575f80fdfea264697066735822122056c7bd8d6670254b7786f0ff50cd473084777f7ab3e84280dd8a124c74bcee6364736f6c63430008140033",
+  "deployedBytecode": "0x60806040526004361061008f575f3560e01c8063a747b93b11610057578063a747b93b14610134578063b7b0422d14610168578063b8c876b11461017b578063d0e30db0146101a6578063fc0c546a146101ae575f80fd5b806315770f92146100935780632071a9f4146100ba5780632e1a7d4d146100d957806370b2a30f1461010d578063789770f41461012c575b5f80fd5b34801561009e575f80fd5b506100a75f5481565b6040519081526020015b60405180910390f35b3480156100c5575f80fd5b506100a76100d4366004610d58565b6101f9565b3480156100e4575f80fd5b506100f86100f3366004610d81565b610245565b604080519283526020830191909152016100b1565b348015610118575f80fd5b506100a7610127366004610d81565b6104da565b6100a7610704565b34801561013f575f80fd5b506100a761014e366004610d98565b6001600160a01b03165f9081526001602052604090205490565b6100a7610176366004610d81565b6108ba565b348015610186575f80fd5b506100a7610195366004610d98565b60016020525f908152604090205481565b6100a76109aa565b3480156101b9575f80fd5b506101e17f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100b1565b5f80610207856103e5610dd9565b90505f6102148483610dd9565b90505f82610224876103e8610dd9565b61022e9190610df6565b905061023a8183610e09565b979650505050505050565b335f908152600160205260408120548190838110156102865760405163a17e11d560e01b815260048101829052602481018590526044015b60405180910390fd5b5f546102924786610dd9565b61029c9190610e09565b5f546040516370a0823160e01b8152306004820152919450906001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906370a0823190602401602060405180830381865afa158015610304573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906103289190610e28565b6103329086610dd9565b61033c9190610e09565b91506103488482610e3f565b335f908152600160205260408120919091558054859190819061036c908490610e3f565b909155505060405163a9059cbb60e01b8152336004820152602481018390527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063a9059cbb906044016020604051808303815f875af11580156103db573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906103ff9190610e52565b61041c5760405163022e258160e11b815260040160405180910390fd5b6040515f90339085908381818185875af1925050503d805f811461045b576040519150601f19603f3d011682016040523d82523d5f602084013e610460565b606091505b505090508061048b57604051636f54afdd60e11b81523360048201526024810185905260440161027d565b6040805133815260208101879052908101849052606081018590527f1dc8bb69df2b8e91fbdcbfcf93d951b3f0000f085a95fe3f7946d6161439245d9060800160405180910390a15050915091565b5f815f036104fb57604051632160733960e01b815260040160405180910390fd5b61050482610be3565b6040516370a0823160e01b81523060048201525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906370a0823190602401602060405180830381865afa158015610568573d5f803e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061058c9190610e28565b90506105998382476101f9565b6040516323b872dd60e01b8152336004820152306024820152604481018590529092507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906323b872dd906064016020604051808303815f875af115801561060c573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906106309190610e52565b61064d5760405163022e258160e11b815260040160405180910390fd5b6040515f90339084908381818185875af1925050503d805f811461068c576040519150601f19603f3d011682016040523d82523d5f602084013e610691565b606091505b50509050806106bc57604051636f54afdd60e11b81523360048201526024810184905260440161027d565b60408051338152602081018690529081018490527f472303b1e7ca7d00fb77f255c0a8c577f9ca4264c0306aaed3ff18e831523a6d9060600160405180910390a15050919050565b5f345f0361072557604051630772327b60e01b815260040160405180910390fd5b5f6107303447610e3f565b6040516370a0823160e01b81523060048201529091505f906001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906370a0823190602401602060405180830381865afa158015610797573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906107bb9190610e28565b90506107c83483836101f9565b60405163a9059cbb60e01b8152336004820152602481018290529093507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063a9059cbb906044016020604051808303815f875af1158015610835573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906108599190610e52565b6108765760405163022e258160e11b815260040160405180910390fd5b6040805133815260208101859052348183015290517f6d4870e9281c01ea54a4420c8684ac713b77f0c590b40c4b1fbf4c6ba892ccea9181900360600190a1505090565b5f8054156108db57604051635d07b14360e01b815260040160405180910390fd5b50475f81815533808252600160205260409182902083905590516323b872dd60e01b81526004810191909152306024820152604481018390526001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906323b872dd906064016020604051808303815f875af1158015610964573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906109889190610e52565b6109a55760405163022e258160e11b815260040160405180910390fd5b919050565b5f345f036109cb57604051630772327b60e01b815260040160405180910390fd5b5f6109d63447610e3f565b6040516370a0823160e01b81523060048201529091505f906001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016906370a0823190602401602060405180830381865afa158015610a3d573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610a619190610e28565b905081610a6e8234610dd9565b610a789190610e09565b610a83906001610df6565b9250610a8e83610be3565b5f825f5434610a9d9190610dd9565b610aa79190610e09565b335f90815260016020526040812080549293508392909190610aca908490610df6565b92505081905550805f80828254610ae19190610df6565b90915550506040516323b872dd60e01b8152336004820152306024820152604481018590527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906323b872dd906064016020604051808303815f875af1158015610b56573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610b7a9190610e52565b610b975760405163022e258160e11b815260040160405180910390fd5b604080513381526020810183905234818301526060810186905290517f3bca7014f4c0ccc8016338c79f4c00e82068dbadaf4f01ca5449040fdd39f5009181900360800190a150505090565b6040516370a0823160e01b81523360048201525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316906370a0823190602401602060405180830381865afa158015610c47573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610c6b9190610e28565b905081811015610c985760405163142e249f60e31b8152600481018290526024810183905260440161027d565b604051636eb1769f60e11b81523360048201523060248201525f907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169063dd62ed3e90604401602060405180830381865afa158015610d02573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610d269190610e28565b905082811015610d535760405163dc98d7bb60e01b8152600481018290526024810184905260440161027d565b505050565b5f805f60608486031215610d6a575f80fd5b505081359360208301359350604090920135919050565b5f60208284031215610d91575f80fd5b5035919050565b5f60208284031215610da8575f80fd5b81356001600160a01b0381168114610dbe575f80fd5b9392505050565b634e487b7160e01b5f52601160045260245ffd5b8082028115828204841417610df057610df0610dc5565b92915050565b80820180821115610df057610df0610dc5565b5f82610e2357634e487b7160e01b5f52601260045260245ffd5b500490565b5f60208284031215610e38575f80fd5b5051919050565b81810381811115610df057610df0610dc5565b5f60208284031215610e62575f80fd5b81518015158114610dbe575f80fdfea264697066735822122056c7bd8d6670254b7786f0ff50cd473084777f7ab3e84280dd8a124c74bcee6364736f6c63430008140033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {
+    "845": [
+      {
+        "length": 32,
+        "start": 447
+      },
+      {
+        "length": 32,
+        "start": 703
+      },
+      {
+        "length": 32,
+        "start": 909
+      },
+      {
+        "length": 32,
+        "start": 1307
+      },
+      {
+        "length": 32,
+        "start": 1470
+      },
+      {
+        "length": 32,
+        "start": 1874
+      },
+      {
+        "length": 32,
+        "start": 2023
+      },
+      {
+        "length": 32,
+        "start": 2334
+      },
+      {
+        "length": 32,
+        "start": 2552
+      },
+      {
+        "length": 32,
+        "start": 2824
+      },
+      {
+        "length": 32,
+        "start": 3066
+      },
+      {
+        "length": 32,
+        "start": 3253
+      }
+    ]
+  },
+  "inputSourceName": "project/contracts/DEX.sol",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "evm": {
+    "gasEstimates": {
+      "creation": {
+        "codeDepositCost": "750200",
+        "executionCost": "infinite",
+        "totalCost": "infinite"
+      },
+      "external": {
+        "deposit()": "infinite",
+        "ethToToken()": "infinite",
+        "getLiquidity(address)": "2488",
+        "init(uint256)": "infinite",
+        "liquidity(address)": "2514",
+        "price(uint256,uint256,uint256)": "infinite",
+        "token()": "infinite",
+        "tokenToEth(uint256)": "infinite",
+        "totalLiquidity()": "2283",
+        "withdraw(uint256)": "infinite"
+      },
+      "internal": {
+        "_requireTokens(uint256)": "infinite"
+      }
+    }
+  },
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"tokenAddr\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"DexAlreadyInitialized\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"EthTransferFailed\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"available\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"required\",\"type\":\"uint256\"}],\"name\":\"InsufficientLiquidity\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"available\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"required\",\"type\":\"uint256\"}],\"name\":\"InsufficientTokenAllowance\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"available\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"required\",\"type\":\"uint256\"}],\"name\":\"InsufficientTokenBalance\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidEthAmount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidTokenAmount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TokenTransferFailed\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"swapper\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"tokenOutput\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethInput\",\"type\":\"uint256\"}],\"name\":\"EthToTokenSwap\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"liquidityProvider\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"liquidityMinted\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethInput\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"tokensInput\",\"type\":\"uint256\"}],\"name\":\"LiquidityProvided\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"liquidityRemover\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"liquidityWithdrawn\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"tokensOutput\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethOutput\",\"type\":\"uint256\"}],\"name\":\"LiquidityRemoved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"swapper\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"tokensInput\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethOutput\",\"type\":\"uint256\"}],\"name\":\"TokenToEthSwap\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"deposit\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"tokensDeposited\",\"type\":\"uint256\"}],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"ethToToken\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"tokenOutput\",\"type\":\"uint256\"}],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"lp\",\"type\":\"address\"}],\"name\":\"getLiquidity\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"lpLiquidity\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tokens\",\"type\":\"uint256\"}],\"name\":\"init\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"initialLiquidity\",\"type\":\"uint256\"}],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"liquidity\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"xInput\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"xReserves\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"yReserves\",\"type\":\"uint256\"}],\"name\":\"price\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"yOutput\",\"type\":\"uint256\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"token\",\"outputs\":[{\"internalType\":\"contract IERC20\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tokenInput\",\"type\":\"uint256\"}],\"name\":\"tokenToEth\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"ethOutput\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalLiquidity\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"withdraw\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"ethAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"tokenAmount\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"errors\":{\"DexAlreadyInitialized()\":[{\"notice\":\"Errors //////\"}]},\"events\":{\"EthToTokenSwap(address,uint256,uint256)\":{\"notice\":\"Events /////\"}},\"kind\":\"user\",\"methods\":{\"constructor\":{\"notice\":\"Constructor ///\"},\"deposit()\":{\"notice\":\"Add liquidity: send ETH and the matching amount of tokens is pulled at the current pool ratio.\"},\"ethToToken()\":{\"notice\":\"Swap ETH for tokens.\"},\"init(uint256)\":{\"notice\":\"Seed the pool. Can only be done once; requires a prior token approval.\"},\"price(uint256,uint256,uint256)\":{\"notice\":\"Constant product (x * y = k) output amount, with a 0.3% fee taken from the input.\"},\"token()\":{\"notice\":\"State Variables //\"},\"tokenToEth(uint256)\":{\"notice\":\"Swap tokens for ETH. Requires a prior token approval.\"},\"withdraw(uint256)\":{\"notice\":\"Burn `amount` of liquidity and receive the proportional share of both reserves.\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project/contracts/DEX.sol\":\"DEX\"},\"evmVersion\":\"shanghai\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[\"project/:@openzeppelin/contracts/=npm/@openzeppelin/contracts@5.7.0/\"]},\"sources\":{\"npm/@openzeppelin/contracts@5.7.0/token/ERC20/IERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.4.0) (token/ERC20/IERC20.sol)\\n\\npragma solidity >=0.4.16;\\n\\n/**\\n * @dev Interface of the ERC-20 standard as defined in the ERC.\\n */\\ninterface IERC20 {\\n    /**\\n     * @dev Emitted when `value` tokens are moved from one account (`from`) to\\n     * another (`to`).\\n     *\\n     * Note that `value` may be zero.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 value);\\n\\n    /**\\n     * @dev Emitted when the allowance of a `spender` for an `owner` is set by\\n     * a call to {approve}. `value` is the new allowance.\\n     */\\n    event Approval(address indexed owner, address indexed spender, uint256 value);\\n\\n    /**\\n     * @dev Returns the value of tokens in existence.\\n     */\\n    function totalSupply() external view returns (uint256);\\n\\n    /**\\n     * @dev Returns the value of tokens owned by `account`.\\n     */\\n    function balanceOf(address account) external view returns (uint256);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from the caller's account to `to`.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transfer(address to, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Returns the remaining number of tokens that `spender` will be\\n     * allowed to spend on behalf of `owner` through {transferFrom}. This is\\n     * zero by default.\\n     *\\n     * This value changes when {approve} or {transferFrom} are called.\\n     */\\n    function allowance(address owner, address spender) external view returns (uint256);\\n\\n    /**\\n     * @dev Sets a `value` amount of tokens as the allowance of `spender` over the\\n     * caller's tokens.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * IMPORTANT: Beware that changing an allowance with this method brings the risk\\n     * that someone may use both the old and the new allowance by unfortunate\\n     * transaction ordering. One possible solution to mitigate this race\\n     * condition is to first reduce the spender's allowance to 0 and set the\\n     * desired value afterwards:\\n     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address spender, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to` using the\\n     * allowance mechanism. `value` is then deducted from the caller's\\n     * allowance.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n}\\n\",\"keccak256\":\"0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2\",\"license\":\"MIT\"},\"project/contracts/DEX.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity 0.8.20; //Do not change the solidity version as it negatively impacts submission grading\\n\\nimport \\\"@openzeppelin/contracts/token/ERC20/IERC20.sol\\\";\\n\\ncontract DEX {\\n    /////////////////\\n    /// Errors //////\\n    /////////////////\\n\\n    error DexAlreadyInitialized();\\n    error TokenTransferFailed();\\n    error InvalidEthAmount();\\n    error InvalidTokenAmount();\\n    error InsufficientTokenBalance(uint256 available, uint256 required);\\n    error InsufficientTokenAllowance(uint256 available, uint256 required);\\n    error EthTransferFailed(address to, uint256 amount);\\n    error InsufficientLiquidity(uint256 available, uint256 required);\\n\\n    //////////////////////\\n    /// State Variables //\\n    //////////////////////\\n\\n    IERC20 public immutable token;\\n    uint256 public totalLiquidity;\\n    mapping(address => uint256) public liquidity;\\n\\n    ////////////////\\n    /// Events /////\\n    ////////////////\\n\\n    event EthToTokenSwap(address swapper, uint256 tokenOutput, uint256 ethInput);\\n    event TokenToEthSwap(address swapper, uint256 tokensInput, uint256 ethOutput);\\n    event LiquidityProvided(address liquidityProvider, uint256 liquidityMinted, uint256 ethInput, uint256 tokensInput);\\n    event LiquidityRemoved(\\n        address liquidityRemover,\\n        uint256 liquidityWithdrawn,\\n        uint256 tokensOutput,\\n        uint256 ethOutput\\n    );\\n\\n    ///////////////////\\n    /// Constructor ///\\n    ///////////////////\\n\\n    constructor(address tokenAddr) {\\n        token = IERC20(tokenAddr);\\n    }\\n\\n    ///////////////////\\n    /// Functions /////\\n    ///////////////////\\n\\n    /// @notice Seed the pool. Can only be done once; requires a prior token approval.\\n    function init(uint256 tokens) public payable returns (uint256 initialLiquidity) {\\n        if (totalLiquidity != 0) revert DexAlreadyInitialized();\\n\\n        // msg.value is already part of the balance at this point.\\n        initialLiquidity = address(this).balance;\\n        totalLiquidity = initialLiquidity;\\n        liquidity[msg.sender] = initialLiquidity;\\n\\n        if (!token.transferFrom(msg.sender, address(this), tokens)) revert TokenTransferFailed();\\n    }\\n\\n    /// @notice Constant product (x * y = k) output amount, with a 0.3% fee taken from the input.\\n    function price(uint256 xInput, uint256 xReserves, uint256 yReserves) public pure returns (uint256 yOutput) {\\n        uint256 xInputWithFee = xInput * 997;\\n        uint256 numerator = xInputWithFee * yReserves;\\n        uint256 denominator = (xReserves * 1000) + xInputWithFee;\\n        return numerator / denominator;\\n    }\\n\\n    function getLiquidity(address lp) public view returns (uint256 lpLiquidity) {\\n        return liquidity[lp];\\n    }\\n\\n    /// @notice Swap ETH for tokens.\\n    function ethToToken() public payable returns (uint256 tokenOutput) {\\n        if (msg.value == 0) revert InvalidEthAmount();\\n\\n        // Price against the reserve as it was before this swap's input arrived.\\n        uint256 ethReserve = address(this).balance - msg.value;\\n        uint256 tokenReserve = token.balanceOf(address(this));\\n        tokenOutput = price(msg.value, ethReserve, tokenReserve);\\n\\n        if (!token.transfer(msg.sender, tokenOutput)) revert TokenTransferFailed();\\n        emit EthToTokenSwap(msg.sender, tokenOutput, msg.value);\\n    }\\n\\n    /// @notice Swap tokens for ETH. Requires a prior token approval.\\n    function tokenToEth(uint256 tokenInput) public returns (uint256 ethOutput) {\\n        if (tokenInput == 0) revert InvalidTokenAmount();\\n        _requireTokens(tokenInput);\\n\\n        uint256 tokenReserve = token.balanceOf(address(this));\\n        ethOutput = price(tokenInput, tokenReserve, address(this).balance);\\n\\n        if (!token.transferFrom(msg.sender, address(this), tokenInput)) revert TokenTransferFailed();\\n        (bool sent, ) = msg.sender.call{ value: ethOutput }(\\\"\\\");\\n        if (!sent) revert EthTransferFailed(msg.sender, ethOutput);\\n\\n        emit TokenToEthSwap(msg.sender, tokenInput, ethOutput);\\n    }\\n\\n    /// @notice Add liquidity: send ETH and the matching amount of tokens is pulled at the current pool ratio.\\n    function deposit() public payable returns (uint256 tokensDeposited) {\\n        if (msg.value == 0) revert InvalidEthAmount();\\n\\n        uint256 ethReserve = address(this).balance - msg.value;\\n        uint256 tokenReserve = token.balanceOf(address(this));\\n\\n        // +1 wei rounds in favour of the pool, because integer division rounds down.\\n        tokensDeposited = ((msg.value * tokenReserve) / ethReserve) + 1;\\n        _requireTokens(tokensDeposited);\\n\\n        uint256 liquidityMinted = (msg.value * totalLiquidity) / ethReserve;\\n        liquidity[msg.sender] += liquidityMinted;\\n        totalLiquidity += liquidityMinted;\\n\\n        if (!token.transferFrom(msg.sender, address(this), tokensDeposited)) revert TokenTransferFailed();\\n        emit LiquidityProvided(msg.sender, liquidityMinted, msg.value, tokensDeposited);\\n    }\\n\\n    /// @notice Burn `amount` of liquidity and receive the proportional share of both reserves.\\n    function withdraw(uint256 amount) public returns (uint256 ethAmount, uint256 tokenAmount) {\\n        uint256 availableLp = liquidity[msg.sender];\\n        if (availableLp < amount) revert InsufficientLiquidity(availableLp, amount);\\n\\n        ethAmount = (amount * address(this).balance) / totalLiquidity;\\n        tokenAmount = (amount * token.balanceOf(address(this))) / totalLiquidity;\\n\\n        liquidity[msg.sender] = availableLp - amount;\\n        totalLiquidity -= amount;\\n\\n        // Tokens go out before the ETH call so reserves are consistent if the receiver re-enters.\\n        if (!token.transfer(msg.sender, tokenAmount)) revert TokenTransferFailed();\\n        (bool sent, ) = msg.sender.call{ value: ethAmount }(\\\"\\\");\\n        if (!sent) revert EthTransferFailed(msg.sender, ethAmount);\\n\\n        emit LiquidityRemoved(msg.sender, amount, tokenAmount, ethAmount);\\n    }\\n\\n    /// @dev Checks the caller holds, and has approved, at least `required` tokens.\\n    function _requireTokens(uint256 required) private view {\\n        uint256 bal = token.balanceOf(msg.sender);\\n        if (bal < required) revert InsufficientTokenBalance(bal, required);\\n        uint256 allowed = token.allowance(msg.sender, address(this));\\n        if (allowed < required) revert InsufficientTokenAllowance(allowed, required);\\n    }\\n}\\n\",\"keccak256\":\"0x2808ef4fded3cac1fa74530e9eb52dcd150f1d0df46bc1fb5c826b27b3278299\",\"license\":\"MIT\"}},\"version\":1}",
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 847,
+        "contract": "project/contracts/DEX.sol:DEX",
+        "label": "totalLiquidity",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 851,
+        "contract": "project/contracts/DEX.sol:DEX",
+        "label": "liquidity",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_address,t_uint256)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_mapping(t_address,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  },
+  "userdoc": {
+    "errors": {
+      "DexAlreadyInitialized()": [
+        {
+          "notice": "Errors //////"
+        }
+      ]
+    },
+    "events": {
+      "EthToTokenSwap(address,uint256,uint256)": {
+        "notice": "Events /////"
+      }
+    },
+    "kind": "user",
+    "methods": {
+      "constructor": {
+        "notice": "Constructor ///"
+      },
+      "deposit()": {
+        "notice": "Add liquidity: send ETH and the matching amount of tokens is pulled at the current pool ratio."
+      },
+      "ethToToken()": {
+        "notice": "Swap ETH for tokens."
+      },
+      "init(uint256)": {
+        "notice": "Seed the pool. Can only be done once; requires a prior token approval."
+      },
+      "price(uint256,uint256,uint256)": {
+        "notice": "Constant product (x * y = k) output amount, with a 0.3% fee taken from the input."
+      },
+      "token()": {
+        "notice": "State Variables //"
+      },
+      "tokenToEth(uint256)": {
+        "notice": "Swap tokens for ETH. Requires a prior token approval."
+      },
+      "withdraw(uint256)": {
+        "notice": "Burn `amount` of liquidity and receive the proportional share of both reserves."
+      }
+    },
+    "version": 1
+  },
+  "argsData": "0x0000000000000000000000005752e8400617103e15e7c7aac83ee9920e459817",
+  "transaction": {
+    "hash": "0x28b41b5f1aef26b7cab5e33abbf79e31d76d3e8c7cfb9f4d58bc5fff78dafeef",
+    "nonce": "0xc",
+    "origin": "0x320527fee543c0ff0948288366fc684d7878c5b3"
+  },
+  "receipt": {
+    "blockHash": "0xf2637593a86e0b942541ee340513506179c86d2babc72210c0b5aface63216b1",
+    "blockNumber": "0xbd2a2f",
+    "transactionIndex": "0x68"
+  }
+}

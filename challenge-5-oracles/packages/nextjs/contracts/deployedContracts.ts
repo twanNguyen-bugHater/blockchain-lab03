@@ -5,9 +5,9 @@
 import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 
 const deployedContracts = {
-  31337: {
+  11155111: {
     Decider: {
-      address: "0xe6e340d132b5f46d1e472debcd681b2abc16e57e",
+      address: "0x5560a2c5049f554868f32dc056b5a54ff62fa5db",
       abi: [
         {
           inputs: [
@@ -102,10 +102,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 40,
+      deployedOnBlock: 12397125,
     },
     ORA: {
-      address: "0x7a2088a1bfc9d81c55368ae168c2c02570cb814f",
+      address: "0x5ec0248809c518de6d245eaeeee0520ca843a3ee",
       abi: [
         {
           inputs: [],
@@ -632,10 +632,10 @@ const deployedContracts = {
         renounceOwnership: "npm/@openzeppelin/contracts@5.7.0/access/Ownable.sol",
         transferOwnership: "npm/@openzeppelin/contracts@5.7.0/access/Ownable.sol",
       },
-      deployedOnBlock: 36,
+      deployedOnBlock: 12397121,
     },
     OptimisticOracle: {
-      address: "0x67d269191c92caf3cd7723f116c85e6e9bf55933",
+      address: "0xcef8126e9ab266be1da6f22703a1f947c29eddb6",
       abi: [
         {
           inputs: [
@@ -1272,10 +1272,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 39,
+      deployedOnBlock: 12397124,
     },
     StakingOracle: {
-      address: "0x09635f643e140090a9a8dcd712ed6285858cebef",
+      address: "0xcbd8eb260958c5bc3b74a11634893eaf1c1fb9ff",
       abi: [
         {
           inputs: [
@@ -1938,10 +1938,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 37,
+      deployedOnBlock: 12397122,
     },
     WhitelistOracle: {
-      address: "0x9a676e781a523b5d0c0e43731313a708cb607508",
+      address: "0xd7158838fe98c9ac7ba5f3ac52451b91bca47e4e",
       abi: [
         {
           inputs: [],
@@ -2099,7 +2099,7 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 15,
+      deployedOnBlock: 12397120,
     },
   },
 } as const;
