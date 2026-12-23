@@ -30,10 +30,19 @@ yarn start     # terminal 3: giao diện tại http://localhost:3000
 ```sh
 cd challenge-0-tokenization && yarn install && yarn generate   # tạo ví deployer, tự đặt mật khẩu keystore
 yarn account                                                   # xem địa chỉ ví, rồi nạp khoảng 0.05 Sepolia ETH
-cd .. && FRONTEND_ADDRESS=0x... ./deploy-sepolia.sh            # deploy + verify cả 6 challenge
+cd ..
+echo 'ETHERSCAN_API_KEY=...' > .env                            # key miễn phí tạo trên etherscan.io, git bỏ qua file này
+FRONTEND_ADDRESS=0x... ./deploy-sepolia.sh                     # deploy + verify cả 6 challenge
 ```
 
-Ví deployer dùng chung cho cả 6 project. `./deploy-sepolia.sh 3 4` chỉ chạy challenge 3 và 4. Script cũng chuyển frontend sang Sepolia; sau đó chạy `yarn vercel --prod` trong từng thư mục để đưa giao diện lên web.
+Ví deployer dùng chung cho cả 6 project. `./deploy-sepolia.sh 3 4` chỉ chạy challenge 3 và 4. Script cũng chuyển frontend sang Sepolia. Sau đó đưa cả 6 giao diện lên Vercel:
+
+```sh
+(cd challenge-0-tokenization && yarn vercel:login)
+for d in challenge-*/; do (cd "$d" && yarn vercel --prod --yes --project "lab3-${d%/}"); done
+```
+
+Key Alchemy và Etherscan dùng chung của Scaffold-ETH không còn hoạt động, nên các project dùng RPC công khai cho Sepolia (đổi bằng `SEPOLIA_RPC_URL`).
 
 Biến tùy chọn:
 
