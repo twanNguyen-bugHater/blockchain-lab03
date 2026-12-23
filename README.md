@@ -29,7 +29,7 @@ yarn start     # terminal 3: giao diện tại http://localhost:3000
 
 ```sh
 cd challenge-0-tokenization && yarn install && yarn generate   # tạo ví deployer, tự đặt mật khẩu keystore
-yarn account                                                   # xem địa chỉ ví, rồi nạp khoảng 0.1 Sepolia ETH
+yarn account                                                   # xem địa chỉ ví, rồi nạp khoảng 0.05 Sepolia ETH
 cd .. && FRONTEND_ADDRESS=0x... ./deploy-sepolia.sh            # deploy + verify cả 6 challenge
 ```
 

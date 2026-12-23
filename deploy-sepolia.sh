@@ -9,6 +9,7 @@ if [[ -n "${FRONTEND_ADDRESS:-}" && ! "$FRONTEND_ADDRESS" =~ ^0x[0-9a-fA-F]{40}$
   echo "FRONTEND_ADDRESS is not a valid address: $FRONTEND_ADDRESS" >&2
   exit 1
 fi
+export YARN_NM_MODE="${YARN_NM_MODE:-hardlinks-global}" # share packages between the six projects to save disk
 export INIT_LIQUIDITY="${INIT_LIQUIDITY:-0.01}" DICE_FUNDING="${DICE_FUNDING:-0.01}"
 
 [[ $# -gt 0 ]] || set -- 0 1 2 3 4 5
