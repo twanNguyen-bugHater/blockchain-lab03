@@ -5,9 +5,9 @@
 import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 
 const deployedContracts = {
-  31337: {
+  11155111: {
     CrowdFund: {
-      address: "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      address: "0x02d63683b64651023c2bf8f5d0863a556bda65fb",
       abi: [
         {
           inputs: [
@@ -192,10 +192,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 2,
+      deployedOnBlock: 12397023,
     },
     FundingRecipient: {
-      address: "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      address: "0x6142dc69d1fe5120db487f1ad80817f1b6ff86dc",
       abi: [
         {
           inputs: [],
@@ -219,7 +219,7 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 1,
+      deployedOnBlock: 12397022,
     },
   },
 } as const;
